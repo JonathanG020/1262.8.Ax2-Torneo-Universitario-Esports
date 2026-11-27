@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torneo Universitario de E-Sports</title>
+</head>
+<body>
+  <h1>Torneo Universitario de E-Sports</h1>
+  <button id="btn-nueva-inscripcion" type="button">Nueva inscripción</button>
+
+  <div id="form-inscripcion" style="display: none;">
+    <label>
+      Tipo:
+      <select id="sel-tipo">
+        <option value="Individual">Individual</option>
+        <option value="Escuadra">Escuadra</option>
+      </select>
+    </label>
+    <label>
+      Nombre:
+      <input id="inp-nombre" type="text" />
+    </label>
+    <div id="campo-miembro">
+      <label>
+        Miembro club:
+        <input id="chk-miembro" type="checkbox" />
+      </label>
+    </div>
+    <div id="campo-suplentes" style="display: none;">
+      <label>
+        Suplentes:
+        <input id="inp-suplentes" type="number" min="0" value="0" />
+      </label>
+    </div>
+    <button id="btn-aceptar" type="button">Aceptar</button>
+    <button id="btn-cancelar" type="button">Cancelar</button>
+  </div>
+
+  <pre id="salida-torneo"></pre>
+
+  <script type="module">
+    import { mTorneo } from "./dist/models/mTorneo.js";
+    import { vTorneoPlain } from "./dist/views/vTorneoPlain.js";
+    import { vInscripcionPlain } from "./dist/views/vInscripcionPlain.js";
+    import { cInscripcion } from "./dist/controllers/cInscripcion.js";
+    import { cTorneo } from "./dist/controllers/cTorneo.js";
+
+    const modeloTorneo = new mTorneo();
+    const vistaTorneo = new vTorneoPlain();
+    const vistaInscripcion = new vInscripcionPlain();
+    const ctrlInscripcion = new cInscripcion(vistaInscripcion);
+    const ctrlTorneo = new cTorneo(modeloTorneo, vistaTorneo, ctrlInscripcion);
+
+    ctrlTorneo.iniciar();
+  </script>
+</body>
+</html>

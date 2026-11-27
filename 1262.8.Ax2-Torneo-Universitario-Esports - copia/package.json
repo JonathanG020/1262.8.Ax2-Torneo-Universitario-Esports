@@ -1,0 +1,12 @@
+{
+  "name": "torneo-universitario-esports",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
